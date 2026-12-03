@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
     <key>title</key>
-    <string>DI_MUSIC_ISLAND</string>
+    <string>🎵 Music Island</string>
     <key>items</key>
     <array>
         <!-- 位置设置 -->
@@ -11,15 +11,15 @@
             <key>cell</key>
             <string>PSGroupCell</string>
             <key>label</key>
-            <string>DI_SECTION_POSITION</string>
+            <string>Position</string>
             <key>footerText</key>
-            <string>DI_FOOTER_POSITION</string>
+            <string>Controls the vertical position at the top of the screen. Higher values move it down.</string>
         </dict>
         <dict>
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_Y_OFFSET_LABEL</string>
+            <string>Up ← Y Offset → Down</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -43,15 +43,15 @@
             <key>cell</key>
             <string>PSGroupCell</string>
             <key>label</key>
-            <string>DI_SECTION_COMPACT</string>
+            <string>Compact Mode (Default Pill)</string>
             <key>footerText</key>
-            <string>DI_FOOTER_COMPACT</string>
+            <string>Default small pill size while music is playing.</string>
         </dict>
         <dict>
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_WIDTH_LABEL</string>
+            <string>Narrow ← Width → Wide</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -73,7 +73,7 @@
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_HEIGHT_LABEL</string>
+            <string>Short ← Height → Tall</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -97,15 +97,15 @@
             <key>cell</key>
             <string>PSGroupCell</string>
             <key>label</key>
-            <string>DI_SECTION_EXPANDED</string>
+            <string>Expanded Mode (Swipe Right)</string>
             <key>footerText</key>
-            <string>DI_FOOTER_EXPANDED</string>
+            <string>Width after swiping the pill right, showing playback controls.</string>
         </dict>
         <dict>
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_WIDTH_LABEL</string>
+            <string>Narrow ← Width → Wide</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -129,15 +129,15 @@
             <key>cell</key>
             <string>PSGroupCell</string>
             <key>label</key>
-            <string>DI_SECTION_FULL</string>
+            <string>Full Panel (Long Press)</string>
             <key>footerText</key>
-            <string>DI_FOOTER_FULL</string>
+            <string>Large panel after long press, showing artwork, progress, and full controls.</string>
         </dict>
         <dict>
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_WIDTH_LABEL</string>
+            <string>Narrow ← Width → Wide</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -159,7 +159,7 @@
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_HEIGHT_LABEL</string>
+            <string>Short ← Height → Tall</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -183,15 +183,15 @@
             <key>cell</key>
             <string>PSGroupCell</string>
             <key>label</key>
-            <string>DI_SECTION_MEDIA_CORNER</string>
+            <string>Corner Radius</string>
             <key>footerText</key>
-            <string>DI_FOOTER_MEDIA_CORNER</string>
+            <string>Adjust the roundness of music island corners.</string>
         </dict>
         <dict>
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_CORNER_RADIUS_LABEL</string>
+            <string>Square ← Corner → Round</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -215,9 +215,9 @@
             <key>cell</key>
             <string>PSGroupCell</string>
             <key>label</key>
-            <string>DI_SECTION_MARQUEE</string>
+            <string>Marquee Animation</string>
             <key>footerText</key>
-            <string>DI_FOOTER_MARQUEE</string>
+            <string>Choose how scrolling text animates when song/artist names are too long.</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -229,7 +229,7 @@
             <key>key</key>
             <string>marqueeStyle</string>
             <key>label</key>
-            <string>DI_MARQUEE_STYLE_LABEL</string>
+            <string>Animation Style</string>
             <key>validValues</key>
             <array>
                 <integer>0</integer>
@@ -238,16 +238,16 @@
             </array>
             <key>validTitles</key>
             <array>
-                <string>DI_MARQUEE_SMOOTH</string>
-                <string>DI_MARQUEE_BOUNCE</string>
-                <string>DI_MARQUEE_WAVE</string>
+                <string>Smooth</string>
+                <string>Bounce</string>
+                <string>Wave</string>
             </array>
         </dict>
         <dict>
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_MARQUEE_SPEED_LABEL</string>
+            <string>Slow ← Speed → Fast</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -271,15 +271,15 @@
             <key>cell</key>
             <string>PSGroupCell</string>
             <key>label</key>
-            <string>DI_SECTION_BEHAVIOR</string>
+            <string>Behavior</string>
             <key>footerText</key>
-            <string>DI_FOOTER_BEHAVIOR</string>
+            <string>After hiding with an upward swipe, the island reappears after this delay.</string>
         </dict>
         <dict>
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_REAPPEAR_DELAY_LABEL</string>
+            <string>Fast ← Reappear Delay → Slow</string>
         </dict>
         <dict>
             <key>cell</key>

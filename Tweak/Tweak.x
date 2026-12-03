@@ -578,7 +578,7 @@ static void extractNotificationContent(NCNotificationRequest *request, NSString 
 - (void)viewWillAppear:(BOOL)animated {
     %orig;
 
-    if (!tweakEnabledFromPrefs()) return;
+    if (!notificationEnabledFromPrefs()) return;
     DIDisplayManager *manager = [DIDisplayManager sharedInstance];
     if (!manager.bannerEnabled || !isVCInBannerContext(self)) return;
 
@@ -604,7 +604,7 @@ static void extractNotificationContent(NCNotificationRequest *request, NSString 
 - (void)viewWillDisappear:(BOOL)animated {
     %orig;
 
-    if (!tweakEnabledFromPrefs()) return;
+    if (!notificationEnabledFromPrefs()) return;
     DIDisplayManager *manager = [DIDisplayManager sharedInstance];
     if (!manager.bannerEnabled || !isVCInBannerContext(self)) return;
 
@@ -651,6 +651,7 @@ static void startAfterInjection(void) {
             BOOL notifOn = notificationEnabledFromPrefs();
             DILog(@"prefs: islandEnabled=%d notificationEnabled=%d", islandOn, notifOn);
             if (notifOn) {
+                [[DIDisplayManager sharedInstance] setup];
                 dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(15.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
                     @try {
                         initializeNotificationHooksIfNeeded();
@@ -679,7 +680,10 @@ static void startAfterInjection(void) {
                 BOOL islandOn = tweakEnabledFromPrefs();
                 BOOL notifOn = notificationEnabledFromPrefs();
                 DILog(@"fallback prefs: islandEnabled=%d notificationEnabled=%d", islandOn, notifOn);
-                if (notifOn) initializeNotificationHooksIfNeeded();
+                if (notifOn) {
+                    [[DIDisplayManager sharedInstance] setup];
+                    initializeNotificationHooksIfNeeded();
+                }
                 if (islandOn) scheduleTweakInitialization();
             } @catch (NSException *e) {
                 DILog(@"fallback exception: %@", e);

@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
     <key>title</key>
-    <string>DI_NOTIFICATION_ISLAND</string>
+    <string>🔔 Notification Island</string>
     <key>items</key>
     <array>
         <!-- 通知岛开关 -->
@@ -11,7 +11,7 @@
             <key>cell</key>
             <string>PSGroupCell</string>
             <key>label</key>
-            <string>DI_SECTION_NOTIF_BASIC</string>
+            <string>Basic Settings</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -23,7 +23,7 @@
             <key>key</key>
             <string>notificationEnabled</string>
             <key>label</key>
-            <string>DI_ENABLE_NOTIFICATION</string>
+            <string>Enable Notification Island</string>
         </dict>
 
         <!-- 尺寸设置 -->
@@ -31,15 +31,15 @@
             <key>cell</key>
             <string>PSGroupCell</string>
             <key>label</key>
-            <string>DI_SECTION_NOTIF_SIZE</string>
+            <string>Compact Size</string>
             <key>footerText</key>
-            <string>DI_FOOTER_NOTIF_SIZE</string>
+            <string>Default notification island size (collapsed state).</string>
         </dict>
         <dict>
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_NOTIF_WIDTH_LABEL</string>
+            <string>Narrow ← Width → Wide</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -61,7 +61,7 @@
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_NOTIF_HEIGHT_LABEL</string>
+            <string>Short ← Height → Tall</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -85,15 +85,15 @@
             <key>cell</key>
             <string>PSGroupCell</string>
             <key>label</key>
-            <string>DI_SECTION_NOTIF_EXPANDED</string>
+            <string>Expanded Size</string>
             <key>footerText</key>
-            <string>DI_FOOTER_NOTIF_EXPANDED</string>
+            <string>Size when long-pressing to expand the notification.</string>
         </dict>
         <dict>
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_NOTIF_EXPANDED_WIDTH_LABEL</string>
+            <string>Narrow ← Width → Wide</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -115,7 +115,7 @@
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_NOTIF_EXPANDED_HEIGHT_LABEL</string>
+            <string>Short ← Height → Tall</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -139,15 +139,15 @@
             <key>cell</key>
             <string>PSGroupCell</string>
             <key>label</key>
-            <string>DI_SECTION_NOTIF_ICON</string>
+            <string>Icon</string>
             <key>footerText</key>
-            <string>DI_FOOTER_NOTIF_ICON</string>
+            <string>Customize the app icon appearance in notifications.</string>
         </dict>
         <dict>
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_NOTIF_ICON_SIZE_LABEL</string>
+            <string>Small ← Icon Size → Large</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -169,7 +169,7 @@
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_NOTIF_ICON_LEFT_PAD_LABEL</string>
+            <string>Close ← Left Padding → Far</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -191,7 +191,7 @@
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_NOTIF_ICON_CORNER_LABEL</string>
+            <string>Square ← Icon Corner → Round</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -215,15 +215,15 @@
             <key>cell</key>
             <string>PSGroupCell</string>
             <key>label</key>
-            <string>DI_SECTION_NOTIF_TEXT</string>
+            <string>Text Layout</string>
             <key>footerText</key>
-            <string>DI_FOOTER_NOTIF_TEXT</string>
+            <string>Fine-tune spacing between icon and text.</string>
         </dict>
         <dict>
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_NOTIF_TEXT_LEFT_PAD_LABEL</string>
+            <string>Close ← Gap → Far</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -245,7 +245,7 @@
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_NOTIF_LINE_GAP_LABEL</string>
+            <string>Tight ← Line Gap → Loose</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -269,15 +269,15 @@
             <key>cell</key>
             <string>PSGroupCell</string>
             <key>label</key>
-            <string>DI_SECTION_NOTIF_CORNER</string>
+            <string>Corner Radius</string>
             <key>footerText</key>
-            <string>DI_FOOTER_NOTIF_CORNER</string>
+            <string>Adjust the roundness of notification island corners.</string>
         </dict>
         <dict>
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_CORNER_RADIUS_LABEL</string>
+            <string>Square ← Corner → Round</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -301,15 +301,15 @@
             <key>cell</key>
             <string>PSGroupCell</string>
             <key>label</key>
-            <string>DI_SECTION_NOTIF_BEHAVIOR</string>
+            <string>Behavior</string>
             <key>footerText</key>
-            <string>DI_FOOTER_NOTIF_BEHAVIOR</string>
+            <string>How long notifications stay visible before auto-dismissing.</string>
         </dict>
         <dict>
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_NOTIFICATION_DURATION_LABEL</string>
+            <string>Short ← Notification Duration → Long</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -333,9 +333,9 @@
             <key>cell</key>
             <string>PSGroupCell</string>
             <key>label</key>
-            <string>DI_SECTION_NOTIF_MARQUEE</string>
+            <string>Marquee Animation</string>
             <key>footerText</key>
-            <string>DI_FOOTER_NOTIF_MARQUEE</string>
+            <string>Animation style for long notification messages.</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -347,7 +347,7 @@
             <key>key</key>
             <string>notifMarqueeStyle</string>
             <key>label</key>
-            <string>DI_MARQUEE_STYLE_LABEL</string>
+            <string>Animation Style</string>
             <key>validValues</key>
             <array>
                 <integer>0</integer>
@@ -356,16 +356,16 @@
             </array>
             <key>validTitles</key>
             <array>
-                <string>DI_MARQUEE_SMOOTH</string>
-                <string>DI_MARQUEE_BOUNCE</string>
-                <string>DI_MARQUEE_WAVE</string>
+                <string>Smooth</string>
+                <string>Bounce</string>
+                <string>Wave</string>
             </array>
         </dict>
         <dict>
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_MARQUEE_SPEED_LABEL</string>
+            <string>Slow ← Speed → Fast</string>
         </dict>
         <dict>
             <key>cell</key>

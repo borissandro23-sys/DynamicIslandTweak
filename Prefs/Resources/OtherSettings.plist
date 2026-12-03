@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
     <key>title</key>
-    <string>DI_OTHER_SETTINGS</string>
+    <string>⚙️ Other Settings</string>
     <key>items</key>
     <array>
         <!-- 边框设置 -->
@@ -11,9 +11,9 @@
             <key>cell</key>
             <string>PSGroupCell</string>
             <key>label</key>
-            <string>DI_SECTION_BORDER</string>
+            <string>Border</string>
             <key>footerText</key>
-            <string>DI_FOOTER_BORDER</string>
+            <string>Adds a colored outline to separate the island from dark backgrounds.</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -25,13 +25,13 @@
             <key>key</key>
             <string>borderEnabled</string>
             <key>label</key>
-            <string>DI_ENABLE_BORDER</string>
+            <string>Enable Border</string>
         </dict>
         <dict>
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_BORDER_WIDTH_LABEL</string>
+            <string>Thin ← Border Width → Thick</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -53,7 +53,7 @@
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_BORDER_RED_LABEL</string>
+            <string>0 ← Red R → 255</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -75,7 +75,7 @@
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_BORDER_GREEN_LABEL</string>
+            <string>0 ← Green G → 255</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -97,7 +97,7 @@
             <key>cell</key>
             <string>PSStaticTextCell</string>
             <key>label</key>
-            <string>DI_BORDER_BLUE_LABEL</string>
+            <string>0 ← Blue B → 255</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -121,9 +121,9 @@
             <key>cell</key>
             <string>PSGroupCell</string>
             <key>label</key>
-            <string>DI_SECTION_ADVANCED</string>
+            <string>Advanced</string>
             <key>footerText</key>
-            <string>DI_FOOTER_ADVANCED</string>
+            <string>Verbose logging prints detailed diagnostics to the system log for debugging purposes.</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -135,7 +135,7 @@
             <key>key</key>
             <string>verboseLog</string>
             <key>label</key>
-            <string>DI_VERBOSE_LOG</string>
+            <string>Verbose Logging</string>
         </dict>
     </array>
 </dict>
