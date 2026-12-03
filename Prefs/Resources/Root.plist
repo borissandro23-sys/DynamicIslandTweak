@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
     <key>title</key>
-    <string>DI_PREFS_TITLE</string>
+    <string>Dynamic Island Settings</string>
     <key>items</key>
     <array>
         <!-- 总开关 -->
@@ -11,7 +11,7 @@
             <key>cell</key>
             <string>PSGroupCell</string>
             <key>label</key>
-            <string>DI_SECTION_BASIC</string>
+            <string>Basic Settings</string>
         </dict>
         <dict>
             <key>cell</key>
@@ -23,7 +23,7 @@
             <key>key</key>
             <string>islandEnabled</string>
             <key>label</key>
-            <string>DI_ENABLE_MEDIA</string>
+            <string>Enable Music Island</string>
         </dict>
 
         <!-- 子页面：音乐岛设置 -->
@@ -31,13 +31,13 @@
             <key>cell</key>
             <string>PSGroupCell</string>
             <key>label</key>
-            <string>DI_SECTION_CATEGORIES</string>
+            <string>Categories</string>
         </dict>
         <dict>
             <key>cell</key>
             <string>PSLinkCell</string>
             <key>label</key>
-            <string>DI_MUSIC_ISLAND</string>
+            <string>🎵 Music Island</string>
             <key>detail</key>
             <string>PSListController</string>
             <key>file</key>
@@ -49,7 +49,7 @@
             <key>cell</key>
             <string>PSLinkCell</string>
             <key>label</key>
-            <string>DI_NOTIFICATION_ISLAND</string>
+            <string>🔔 Notification Island</string>
             <key>detail</key>
             <string>PSListController</string>
             <key>file</key>
@@ -61,7 +61,7 @@
             <key>cell</key>
             <string>PSLinkCell</string>
             <key>label</key>
-            <string>DI_OTHER_SETTINGS</string>
+            <string>⚙️ Other Settings</string>
             <key>detail</key>
             <string>PSListController</string>
             <key>file</key>
@@ -73,15 +73,15 @@
             <key>cell</key>
             <string>PSGroupCell</string>
             <key>label</key>
-            <string>DI_SECTION_SAVE_RESET</string>
+            <string>Save &amp; Reset</string>
             <key>footerText</key>
-            <string>DI_FOOTER_SAVE_RESET</string>
+            <string>Tap "Save Settings" to write all values and notify SpringBoard immediately, preventing defaults after respring.</string>
         </dict>
         <dict>
             <key>cell</key>
             <string>PSButtonCell</string>
             <key>label</key>
-            <string>DI_SAVE_SETTINGS</string>
+            <string>Save Settings</string>
             <key>action</key>
             <string>saveAllPrefs</string>
         </dict>
@@ -89,7 +89,7 @@
             <key>cell</key>
             <string>PSButtonCell</string>
             <key>label</key>
-            <string>DI_RESET_DEFAULTS</string>
+            <string>Reset Defaults</string>
             <key>action</key>
             <string>resetAllPrefs</string>
         </dict>
