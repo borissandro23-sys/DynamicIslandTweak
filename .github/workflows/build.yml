@@ -52,7 +52,7 @@ env:
 jobs:
   prepare:
     name: 准备
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     outputs:
       schemes: ${{ steps.set.outputs.schemes }}
       pkg-name: ${{ steps.set.outputs.pkg-name }}
@@ -80,7 +80,7 @@ jobs:
   build:
     name: 构建 (${{ matrix.scheme }})
     needs: prepare
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -93,7 +93,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/theos
-          key: theos-macos-${{ inputs.theos-ref || 'master' }}-v2
+          key: theos-ubuntu-${{ inputs.theos-ref || 'master' }}-v3
 
       - name: Setup Theos
         env:
@@ -106,8 +106,9 @@ jobs:
               https://github.com/roothide/theos.git "$HOME/theos" || \
             git clone --recursive --depth 1 https://github.com/roothide/theos.git "$HOME/theos"
           fi
-          brew install ldid 2>/dev/null || true
-          ldid -V 2>/dev/null || true
+          sudo apt-get update
+          sudo apt-get install -y ldid
+          ldid -V
 
       - name: 安装 iOS SDK（优先使用 14.5）
         id: sdk
