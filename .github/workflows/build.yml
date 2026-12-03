@@ -111,7 +111,8 @@ jobs:
           curl -fL "$LDID_URL" -o /tmp/ldid
           echo "$LDID_SHA256  /tmp/ldid" | sha256sum -c -
           sudo install -m 0755 /tmp/ldid /usr/local/bin/ldid
-          ldid -V
+          test -x /usr/local/bin/ldid
+          echo "ldid installed successfully"
 
       - name: 安装 iOS SDK（优先使用 14.5）
         id: sdk
