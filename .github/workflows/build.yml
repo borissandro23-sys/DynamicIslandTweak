@@ -106,8 +106,11 @@ jobs:
               https://github.com/roothide/theos.git "$HOME/theos" || \
             git clone --recursive --depth 1 https://github.com/roothide/theos.git "$HOME/theos"
           fi
-          sudo apt-get update
-          sudo apt-get install -y ldid
+          LDID_URL="https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/ldid_linux_x86_64"
+          LDID_SHA256="d7d8c8b06ec913b2778e3e2e0306b5383e83fafe994a3f8acf25f4a525e2a9e9"
+          curl -fL "$LDID_URL" -o /tmp/ldid
+          echo "$LDID_SHA256  /tmp/ldid" | sha256sum -c -
+          sudo install -m 0755 /tmp/ldid /usr/local/bin/ldid
           ldid -V
 
       - name: 安装 iOS SDK（优先使用 14.5）
