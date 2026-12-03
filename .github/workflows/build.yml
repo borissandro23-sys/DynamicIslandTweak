@@ -114,6 +114,16 @@ jobs:
           test -x /usr/local/bin/ldid
           echo "ldid installed successfully"
 
+          # Install the Linux iOS cross-compilation toolchain required by Theos.
+          sudo apt-get update
+          sudo apt-get install -y libtinfo6 xz-utils
+          TOOLCHAIN_URL="https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz"
+          mkdir -p "$HOME/theos/toolchain"
+          curl -fL "$TOOLCHAIN_URL" -o /tmp/iOSToolchain.tar.xz
+          tar -xJf /tmp/iOSToolchain.tar.xz -C "$HOME/theos/toolchain"
+          test -x "$HOME/theos/toolchain/linux/iphone/bin/clang"
+          "$HOME/theos/toolchain/linux/iphone/bin/clang" --version
+
       - name: 安装 iOS SDK（优先使用 14.5）
         id: sdk
         env:
