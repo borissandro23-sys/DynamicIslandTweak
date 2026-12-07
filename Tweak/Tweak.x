@@ -3,6 +3,7 @@
 #import <objc/runtime.h>
 #import <Foundation/Foundation.h>
 #import <sys/syslog.h>
+#import <unistd.h>
 #import <ImageIO/ImageIO.h>
 #import "DIDisplayManager.h"
 #import "DILocalization.h"
@@ -623,11 +624,31 @@ static void extractNotificationContent(NCNotificationRequest *request, NSString 
 %end
 %end
 
+static NSUInteger _notificationHookRetryCount = 0;
+static BOOL _notificationHookRetryScheduled = NO;
+
 static void initializeNotificationHooksIfNeeded(void) {
     if (_didInitializeNotificationHooks) return;
-    if (!objc_lookUpClass("NCNotificationShortLookViewController")) return;
+
+    if (!objc_lookUpClass("NCNotificationShortLookViewController")) {
+        if (_notificationHookRetryCount >= 10) {
+            DILog(@"notification hook target class unavailable after retries");
+            return;
+        }
+        if (!_notificationHookRetryScheduled) {
+            _notificationHookRetryScheduled = YES;
+            _notificationHookRetryCount++;
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                _notificationHookRetryScheduled = NO;
+                initializeNotificationHooksIfNeeded();
+            });
+        }
+        return;
+    }
+
     _didInitializeNotificationHooks = YES;
     %init(NotificationHooks);
+    DILog(@"notification hooks installed");
 }
 
 static void performStartupAfterInjection(void) {
