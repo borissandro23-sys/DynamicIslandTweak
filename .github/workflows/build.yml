@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, fix/child-preferences-and-springboard-startup]
   pull_request:
     branches: [main]
   workflow_dispatch:
