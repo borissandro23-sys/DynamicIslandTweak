@@ -3,6 +3,7 @@
 #import <objc/runtime.h>
 #import <Foundation/Foundation.h>
 #import <sys/syslog.h>
+#import <unistd.h>
 #import <ImageIO/ImageIO.h>
 #import "DIDisplayManager.h"
 #import "DILocalization.h"
@@ -63,6 +64,7 @@ static BOOL _didInitializeTweak = NO;
 static BOOL _didScheduleTweakInitialization = NO;
 static BOOL _didRegisterPrefsObserver = NO;
 static BOOL _didInitializeNotificationHooks = NO;
+static BOOL _didStartAfterInjection = NO;
 
 // 日志开关：DEBUG 默认开，Release 默认关，由 prefs verboseLog 覆盖
 #ifdef DEBUG
@@ -413,6 +415,8 @@ static void prefsChanged(__unused CFNotificationCenterRef center, __unused void 
         DIDisplayManager *manager = [DIDisplayManager sharedInstance];
         [manager reloadPrefs];
         if (notificationEnabledFromPrefs()) {
+            // Notification-only mode still needs the display manager initialized.
+            [manager setup];
             initializeNotificationHooksIfNeeded();
         }
         if (tweakEnabledFromPrefs()) {
@@ -578,7 +582,7 @@ static void extractNotificationContent(NCNotificationRequest *request, NSString 
 - (void)viewWillAppear:(BOOL)animated {
     %orig;
 
-    if (!tweakEnabledFromPrefs()) return;
+    if (!notificationEnabledFromPrefs()) return;
     DIDisplayManager *manager = [DIDisplayManager sharedInstance];
     if (!manager.bannerEnabled || !isVCInBannerContext(self)) return;
 
@@ -604,7 +608,7 @@ static void extractNotificationContent(NCNotificationRequest *request, NSString 
 - (void)viewWillDisappear:(BOOL)animated {
     %orig;
 
-    if (!tweakEnabledFromPrefs()) return;
+    if (!notificationEnabledFromPrefs()) return;
     DIDisplayManager *manager = [DIDisplayManager sharedInstance];
     if (!manager.bannerEnabled || !isVCInBannerContext(self)) return;
 
@@ -620,71 +624,106 @@ static void extractNotificationContent(NCNotificationRequest *request, NSString 
 %end
 %end
 
+static NSUInteger _notificationHookRetryCount = 0;
+static BOOL _notificationHookRetryScheduled = NO;
+
 static void initializeNotificationHooksIfNeeded(void) {
     if (_didInitializeNotificationHooks) return;
-    if (!objc_lookUpClass("NCNotificationShortLookViewController")) return;
+
+    if (!objc_lookUpClass("NCNotificationShortLookViewController")) {
+        if (_notificationHookRetryCount >= 10) {
+            DILog(@"notification hook target class unavailable after retries");
+            return;
+        }
+        if (!_notificationHookRetryScheduled) {
+            _notificationHookRetryScheduled = YES;
+            _notificationHookRetryCount++;
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                _notificationHookRetryScheduled = NO;
+                initializeNotificationHooksIfNeeded();
+            });
+        }
+        return;
+    }
+
     _didInitializeNotificationHooks = YES;
     %init(NotificationHooks);
+    DILog(@"notification hooks installed");
+}
+
+static void performStartupAfterInjection(void) {
+    if (![NSThread isMainThread]) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            performStartupAfterInjection();
+        });
+        return;
+    }
+    if (_didStartAfterInjection) return;
+    _didStartAfterInjection = YES;
+
+    DIRawLog("SpringBoard startup initialization entered");
+    DILog(@"SpringBoard startup initialization entered; bundle=%@ pid=%d",
+          NSBundle.mainBundle.bundleIdentifier, getpid());
+
+    @try {
+        reloadTweakPrefs();
+        registerPrefsObserverIfNeeded();
+
+        BOOL islandOn = tweakEnabledFromPrefs();
+        BOOL notifOn = notificationEnabledFromPrefs();
+        DILog(@"startup prefs: islandEnabled=%d notificationEnabled=%d", islandOn, notifOn);
+
+        DIDisplayManager *manager = [DIDisplayManager sharedInstance];
+        [manager setup];
+        [manager reloadPrefs];
+
+        if (notifOn) {
+            dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(5.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+                @try {
+                    initializeNotificationHooksIfNeeded();
+                    DILog(@"notification hook initialization requested");
+                } @catch (NSException *e) {
+                    DILog(@"initNotificationHooks exception: %@", e);
+                }
+            });
+        }
+        if (islandOn) scheduleTweakInitialization();
+    } @catch (NSException *e) {
+        DILog(@"SpringBoard startup initialization exception: %@", e);
+    }
 }
 
 static void startAfterInjection(void) {
     DIRawLog("startAfterInjection begin");
-    DILog(@"startAfterInjection begin");
-    // 不在 %ctor 里 dispatch_async 到主线程
-    // 改为监听 UIApplication 启动完成通知，确保 SpringBoard 完全初始化后再执行
-    __block id _launchObserver = [[NSNotificationCenter defaultCenter]
+    DILog(@"startAfterInjection begin; process bundle=%@ pid=%d",
+          NSBundle.mainBundle.bundleIdentifier, getpid());
+
+    // Observe normal launch completion. The independent fallback also handles
+    // injection into an already-running SpringBoard where this notification
+    // may have been posted before the constructor ran.
+    __block id launchObserver = [[NSNotificationCenter defaultCenter]
         addObserverForName:UIApplicationDidFinishLaunchingNotification
                     object:nil
                      queue:[NSOperationQueue mainQueue]
                 usingBlock:^(__unused NSNotification *note) {
-        // 移除观察者，只执行一次
-        if (_launchObserver) {
-            [[NSNotificationCenter defaultCenter] removeObserver:_launchObserver];
-            _launchObserver = nil;
+        if (launchObserver) {
+            [[NSNotificationCenter defaultCenter] removeObserver:launchObserver];
+            launchObserver = nil;
         }
         DIRawLog("UIApplicationDidFinishLaunching received");
         DILog(@"UIApplicationDidFinishLaunching received");
-        @try {
-            reloadTweakPrefs();
-            registerPrefsObserverIfNeeded();
-            BOOL islandOn = tweakEnabledFromPrefs();
-            BOOL notifOn = notificationEnabledFromPrefs();
-            DILog(@"prefs: islandEnabled=%d notificationEnabled=%d", islandOn, notifOn);
-            if (notifOn) {
-                dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(15.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-                    @try {
-                        initializeNotificationHooksIfNeeded();
-                    } @catch (NSException *e) {
-                        DILog(@"initNotificationHooks exception: %@", e);
-                    }
-                });
-            }
-            if (islandOn) {
-                scheduleTweakInitialization();
-            }
-        } @catch (NSException *e) {
-            DILog(@"startAfterInjection dispatch exception: %@", e);
-        }
+        performStartupAfterInjection();
     }];
-    // Fallback: 如果 30 秒内没收到启动通知（异常情况），直接初始化
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(30.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-        if (_launchObserver) {
-            [[NSNotificationCenter defaultCenter] removeObserver:_launchObserver];
-            _launchObserver = nil;
-            DIRawLog("launch notification fallback triggered");
-            DILog(@"launch notification fallback triggered");
-            @try {
-                reloadTweakPrefs();
-                registerPrefsObserverIfNeeded();
-                BOOL islandOn = tweakEnabledFromPrefs();
-                BOOL notifOn = notificationEnabledFromPrefs();
-                DILog(@"fallback prefs: islandEnabled=%d notificationEnabled=%d", islandOn, notifOn);
-                if (notifOn) initializeNotificationHooksIfNeeded();
-                if (islandOn) scheduleTweakInitialization();
-            } @catch (NSException *e) {
-                DILog(@"fallback exception: %@", e);
-            }
+
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(8.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        if (_didStartAfterInjection) return;
+        if (launchObserver) {
+            [[NSNotificationCenter defaultCenter] removeObserver:launchObserver];
+            launchObserver = nil;
         }
+        DIRawLog("launch notification fallback triggered");
+        DILog(@"launch notification fallback triggered");
+        performStartupAfterInjection();
     });
 }
 

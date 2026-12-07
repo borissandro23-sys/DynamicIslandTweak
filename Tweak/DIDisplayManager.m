@@ -76,7 +76,7 @@ static void loadMediaRemoteCommandsIfNeeded(void) {
         return nil;
     }
 
-    if (!self.overlayWindow && self.enabled) {
+    if (!self.overlayWindow && (self.enabled || self.bannerEnabled)) {
         CGRect bounds = [UIScreen mainScreen].bounds;
         self.overlayWindow = [[DIWindow alloc] initWithFrame:bounds];
         self.overlayWindow.contentView.delegate = self;
@@ -97,7 +97,7 @@ static void loadMediaRemoteCommandsIfNeeded(void) {
     // 双圆角
     self.mediaCornerRadius = [prefs objectForKey:@"mediaCornerRadius"] ? [prefs floatForKey:@"mediaCornerRadius"] : 18.0;
     self.notifCornerRadius = [prefs objectForKey:@"notifCornerRadius"] ? [prefs floatForKey:@"notifCornerRadius"] : 22.0;
-    if (!self.enabled && self.overlayWindow) {
+    if (!self.enabled && !self.bannerEnabled && self.overlayWindow) {
         [self.reappearTimer invalidate];
         self.reappearTimer = nil;
         [self.notificationTimer invalidate];

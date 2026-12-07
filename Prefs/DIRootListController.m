@@ -56,6 +56,19 @@ static NSString *DIPrefsLocalizedString(NSString *key) {
         @"notificationEnabled": @NO,
         @"notifDuration":      @3,
         @"mediaCornerRadius":  @18,
+        @"marqueeStyle":       @0,
+        @"marqueeSpeed":       @0.5,
+        @"notifCompactW":      @340,
+        @"notifCompactH":      @43,
+        @"notifExpandedW":     @370,
+        @"notifExpandedH":     @90,
+        @"notifIconSize":      @28,
+        @"notifIconLeftPad":   @10,
+        @"notifIconCornerRadius": @6,
+        @"notifTextLeftGap":   @8,
+        @"notifLineGap":       @2,
+        @"notifMarqueeStyle":  @0,
+        @"notifMarqueeSpeed":  @0.5,
         @"notifCornerRadius":  @22,
         @"borderEnabled":      @NO,
         @"borderWidth":        @1.5,
@@ -70,13 +83,13 @@ static NSString *DIPrefsLocalizedString(NSString *key) {
 // 「保存设置」按钮：把当前 NSUserDefaults 全部 dump 写盘，再发 Darwin 通知
 - (void)saveAllPrefs {
     NSUserDefaults *ud = [[NSUserDefaults alloc] initWithSuiteName:kPrefsID];
-    NSDictionary *current = [ud dictionaryRepresentation];
+    NSDictionary *current = [ud persistentDomainForName:kPrefsID] ?: @{};
 
-    NSMutableDictionary *toSave = [NSMutableDictionary dictionaryWithDictionary:[self defaultValues]];
-    for (NSString *k in [self defaultValues].allKeys) {
-        id v = current[k];
-        if (v) toSave[k] = v;
-    }
+    // Сохраняем также параметры дочерних страниц, которых нет в корневом plist.
+    NSMutableDictionary *toSave = [NSMutableDictionary dictionaryWithDictionary:current];
+    [[self defaultValues] enumerateKeysAndObjectsUsingBlock:^(NSString *key, id value, __unused BOOL *stop) {
+        if (!toSave[key]) toSave[key] = value;
+    }];
 
     [self writePreferences:toSave toUserDefaults:ud];
 
