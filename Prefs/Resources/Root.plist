@@ -39,9 +39,9 @@
             <key>label</key>
             <string>🎵 Music Island</string>
             <key>detail</key>
-            <string>PSListController</string>
-            <key>file</key>
-            <string>MusicIsland</string>
+            <string>DIMusicIslandController</string>
+            <key>isController</key>
+            <true/>
         </dict>
 
         <!-- 子页面：消息岛设置 -->
@@ -51,9 +51,9 @@
             <key>label</key>
             <string>🔔 Notification Island</string>
             <key>detail</key>
-            <string>PSListController</string>
-            <key>file</key>
-            <string>NotificationIsland</string>
+            <string>DINotificationIslandController</string>
+            <key>isController</key>
+            <true/>
         </dict>
 
         <!-- 子页面：其他设置 -->
@@ -63,9 +63,9 @@
             <key>label</key>
             <string>⚙️ Other Settings</string>
             <key>detail</key>
-            <string>PSListController</string>
-            <key>file</key>
-            <string>OtherSettings</string>
+            <string>DIOtherSettingsController</string>
+            <key>isController</key>
+            <true/>
         </dict>
 
         <!-- 保存和重置按钮 -->
