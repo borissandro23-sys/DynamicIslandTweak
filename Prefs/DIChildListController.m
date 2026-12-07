@@ -16,7 +16,7 @@
         _specifiers = [self loadSpecifiersFromPlistName:plistName target:self];
         if (!_specifiers) {
             NSLog(@"[DynamicIslandPrefs] Failed to load %@.plist from preference bundle", plistName);
-            _specifiers = @[];
+            _specifiers = [NSMutableArray array];
         }
     }
     return _specifiers;
